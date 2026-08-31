@@ -15,4 +15,6 @@ final class _ApiConsts {
   static const String signUpEndpoint = '/api/signup';
 
   static const String logInEndpoint = '/api/login';
+
+  static const String otpEndpoint = '/api/otp';
 }

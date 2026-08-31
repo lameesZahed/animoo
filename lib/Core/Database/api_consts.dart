@@ -10,4 +10,8 @@ abstract class ApiConsts{
 
   @EnviedField(varName: 'LOG_IN_ENDPOINT')
   static String logInEndpoint = ApiConsts.logInEndpoint;
+
+  @EnviedField(varName: 'OTP_ENDPOINT')
+  static String otpEndpoint = ApiConsts.otpEndpoint;
+
 }
