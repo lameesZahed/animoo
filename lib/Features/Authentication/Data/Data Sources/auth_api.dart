@@ -1,6 +1,7 @@
 import 'package:animoo/Core/Database/api_keys.dart';
 import 'package:animoo/Core/Database/dio_service.dart';
 import 'package:animoo/Core/Errors/error_model.dart';
+import 'package:animoo/Core/Extensions/get_it_extensions.dart';
 import 'package:animoo/Features/Authentication/Data/Models/user_model.dart';
 import 'package:dartz/dartz.dart';
 import 'package:dio/dio.dart';
@@ -12,7 +13,7 @@ import '../../../../Core/Service/get_it_service.dart';
 class AuthApi{
   Future<Either<ErrorModel,UserModel>> signup({required UserModel user}) async{
     try {
-      DioService dioService = getIt<DioService>();
+      DioService dioService = getIt.dioService;
       var response = await dioService.post(
           url: ApiConsts.signUpEndpoint,
           body: user.toJson()
@@ -27,7 +28,7 @@ class AuthApi{
 
   Future<Either<ErrorModel,UserModel>> verification ({required String email, required String code}) async{
     try {
-      DioService dioService = getIt<DioService>();
+      DioService dioService = getIt.dioService;
       var response = await dioService.post(
           url: ApiConsts.otpEndpoint,
           body: {
@@ -45,7 +46,7 @@ class AuthApi{
 
   Future <Either<ErrorModel,UserModel>>login({required String email, required String password})async{
     try {
-      DioService dioService = getIt<DioService>();
+      DioService dioService = getIt.dioService;
       var response = await dioService.post(
           url: ApiConsts.logInEndpoint,
           body: {
